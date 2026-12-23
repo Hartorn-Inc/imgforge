@@ -668,12 +668,14 @@ fn render_mannequins_via_resvg(
         let anchor_y = (m.y_ratio as f32) * hf;
 
         let svg = build_mannequin_svg(pixel_w, pixel_h, rgb, m.facing);
-        let tree = usvg::Tree::from_str(&svg, &usvg::Options::default()).map_err(|err| {
-            CoreError::GuideRenderFailed(format!(
-                "parsing SVG silhouette for mannequin '{}': {err}",
-                m.id
-            ))
-        })?;
+        let tree =
+            usvg::Tree::from_str(&svg, &usvg::Options::default(), &usvg::Resolvers::default())
+                .map_err(|err| {
+                    CoreError::GuideRenderFailed(format!(
+                        "parsing SVG silhouette for mannequin '{}': {err}",
+                        m.id
+                    ))
+                })?;
 
         let tx = anchor_x - pixel_w * 0.5;
         let ty = anchor_y - pixel_h;

@@ -9,7 +9,7 @@ members = [
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-rust-version = "1.88"
+rust-version = "1.89"
 authors = ["Hartorn"]
 repository = "https://github.com/Hartorn-Inc/imgforge"
 homepage = "https://hartorn-inc.github.io/imgforge/"
@@ -28,13 +28,13 @@ image = { version = "0.25.10", default-features = false, features = ["png", "jpe
 libc = "0.2.191"
 mime_guess = "2.0.5"
 palette = "0.7.7"
-resvg = { version = "0.50.0", default-features = false }
+resvg = { version = "0.51.0", default-features = false }
 rmcp = { version = "3.10.0", features = ["server", "macros", "schemars", "transport-io", "transport-streamable-http-server"] }
-rstest = "0.28.0"
+rstest = "0.29.1"
 rust-embed = { version = "8.14.0", features = ["debug-embed"] }
 schemars = "1.2.3"
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 sha2 = "0.11.1"
 tempfile = "3.27.0"
 thiserror = "2.0.21"
