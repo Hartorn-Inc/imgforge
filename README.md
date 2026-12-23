@@ -49,11 +49,11 @@ Install prebuilt release binaries verified with `SHA256SUMS.txt`, or build from 
 
 ## Build & Verification (Docker + Make)
 
-All build, format, lint, and test commands run inside the pinned `Dockerfile` (`Rust 1.100.0` + `Node 22.23.5 LTS` on Debian Bookworm) via `Makefile`. No Rust or Node toolchains need to be installed on the host.
+All build, format, lint, and test commands run inside the pinned `Dockerfile` (`Rust 1.100.1` + `Node 26.15.0 LTS` on Debian Bookworm) via `Makefile`. No Rust or Node toolchains need to be installed on the host.
 
 ```bash
 make help          # List available workflow targets
-make docker-build  # Build the pinned Rust + Node 22 LTS builder image
+make docker-build  # Build the pinned Rust + Node 26 LTS builder image
 make fmt-check     # Verify formatting without modifying files
 make lint          # Run frontend lint/typecheck and cargo clippy (-D warnings)
 make test          # Run frontend and Rust workspace tests

@@ -44,7 +44,7 @@ help: ## Show available imgforge build and verification targets
 	@printf "imgforge canonical workflow targets:\n\n"
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-docker-build: ## Build the pinned Rust + Node 22 LTS builder container image
+docker-build: ## Build the pinned Rust + Node 26 LTS builder container image
 	docker build \
 		--build-arg BUILDER_UID="$(HOST_UID)" \
 		--build-arg BUILDER_GID="$(HOST_GID)" \

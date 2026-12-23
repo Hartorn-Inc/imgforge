@@ -1,13 +1,13 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-# Multi-stage builder image for imgforge (Rust stable + Node 22 LTS).
+# Multi-stage builder image for imgforge (Rust stable + Node 26 LTS).
 # Debian Bookworm (glibc 2.36) is intentionally chosen so compiled native Linux
 # binaries execute directly on Ubuntu 24.04 (glibc 2.39) WSL2 hosts without
 # host-installed Rust or Node toolchains.
 
-FROM node:22.23.5-bookworm-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee AS node-toolchain
+FROM node:26.15.0-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS node-toolchain
 
-FROM rust:1.100.0-slim-bookworm@sha256:7c7d4eb4d05b7781187a327809466cfddf29753f6defdc3d19a0e291951b7a37 AS builder
+FROM rust:1.100.1-slim-bookworm@sha256:47145dcd375f5f2a29b245a79009b5a341c6001cf42e9bff5f5e5ab9f4abf16a AS builder
 
 ARG BUILDER_UID=1000
 ARG BUILDER_GID=1000
@@ -28,7 +28,7 @@ RUN apt-get update \
         pkg-config \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Node 22 LTS and npm from the pinned Node stage without clobbering /usr/local/cargo.
+# Install Node 26 LTS and npm from the pinned Node stage without clobbering /usr/local/cargo.
 COPY --from=node-toolchain /usr/local/bin/node /usr/local/bin/node
 COPY --from=node-toolchain /usr/local/include/node /usr/local/include/node
 COPY --from=node-toolchain /usr/local/lib/node_modules /usr/local/lib/node_modules
